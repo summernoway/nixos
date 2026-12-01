@@ -2,15 +2,14 @@
   description = "our media/storage server";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05-small";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vpn-confinement.url = "github:Maroka-chan/VPN-confinement";
   };
 
-  outputs = { self, nixpkgs, home-manager, vpn-confinement, ... }: {
+  outputs = { self, nixpkgs, home-manager, ... }: {
     nixosConfigurations.arceus = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -24,7 +23,6 @@
             backupFileExtension = "backup";
           };
         }
-        vpn-confinement.nixosModules.default
       ];
     };
   };
