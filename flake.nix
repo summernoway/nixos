@@ -1,3 +1,4 @@
+# entry point for nixos configuration
 {
   description = "our media/storage server";
 
