@@ -4,6 +4,6 @@
   imports = [
     ./firefox.nix
     ./vim.nix
-    ./niri.nix
+    ./hyprland.nix
   ];
 }
