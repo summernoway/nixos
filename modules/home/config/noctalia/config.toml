@@ -88,7 +88,7 @@ temperature_night = 5000
 nightlight = false
 
 [theme]
-builtin = "Gruvbox"
+builtin = "Catppuccin"
 shell_mode = "dark"
 
     [theme.templates]

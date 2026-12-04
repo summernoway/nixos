@@ -8,36 +8,26 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "usb_storage" "sd_mod" "sdhci_pci" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
+  boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/b68a2abb-327d-4c8a-891a-e68333858a8d";
+    { device = "/dev/disk/by-uuid/6ab7a546-aeb0-42fe-b3f1-39df88a98530";
       fsType = "xfs";
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/82AC-137A";
+    { device = "/dev/disk/by-uuid/6472-2609";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  fileSystems."/srv/bebishare" =
-    { device = "/dev/disk/by-uuid/19f8183e-f70d-41fc-9dc1-c467a1df9025";
-      fsType = "btrfs";
-    };
-
-  fileSystems."/srv/moosicgame" =
-    { device = "/dev/disk/by-uuid/089e1055-bcea-4d87-986a-bbb2c086b294";
-      fsType = "btrfs";
-    };
-
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/c8d11300-d789-4893-82c9-296d8b79cb79"; }
+    [ { device = "/dev/disk/by-uuid/2a18815e-82f6-4c0e-91eb-d2241690cd25"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

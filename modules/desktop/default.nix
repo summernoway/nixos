@@ -3,8 +3,8 @@
 {
   imports = [
     ./firefox.nix
-    ./niri.nix
     ./steam.nix
+    ./hyprland.nix
   ];
 
   programs.appimage.enable = true;
@@ -28,7 +28,6 @@
 
   fonts.packages = with pkgs; [
     noto-fonts
-    noto-fonts-cjk
     noto-fonts-color-emoji
   ];
 }

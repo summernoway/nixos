@@ -9,7 +9,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, home-manager-unstable, vpn-confinement, ... }: {
+  outputs = { self, nixpkgs, home-manager, ... }: {
     nixosConfigurations.arceus = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [

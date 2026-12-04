@@ -5,9 +5,9 @@
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
     output   = "",
-    mode     = "1920x1080@165",
+    mode     = "1920x1080@144",
     position = "auto",
-    scale    = "1.0",
+    scale    = "1.25",
 })
 
 
@@ -44,7 +44,7 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "McMojave")
-hl.env("HYPRCURSOR_SIZE", "32")
+hl.env("HYPRCURSOR_SIZE", "48")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -69,7 +69,7 @@ hl.config({
         -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
 
-        layout = "scrolling",
+        layout = "dwindle",
     },
 
     decoration = {
@@ -209,25 +209,6 @@ end
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ direction = "left" }))
 
--- binds for overview plugin
-hl.bind("super + o", function()
-  hl.plugin.scrolloverview.overview("toggle all")
-end)
-
-hl.define_submap("scrolloverview", function()
-    hl.bind("h",   hl.plugin.scrolloverview.navigate("left"))
-    hl.bind("l",  hl.plugin.scrolloverview.navigate("right"))
-    hl.bind("k",     hl.plugin.scrolloverview.navigate("up"))
-    hl.bind("j",   hl.plugin.scrolloverview.navigate("down"))
-    hl.bind("return", hl.plugin.scrolloverview.overview("off"))
-    hl.bind("mouse:272", function()
-        -- Select the clicked window, or just the workspace if no window was clicked, then close the overview. This is the default behaviour if submap is not defined.
-        hl.plugin.scrolloverview.overview("select")
-        hl.plugin.scrolloverview.window("select")
-        hl.plugin.scrolloverview.overview("off")
-    end, { mouse = true })
-    hl.bind("mouse:274", hl.plugin.scrolloverview.window("close"), { mouse = true })
-end)
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
