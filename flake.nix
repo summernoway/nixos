@@ -1,3 +1,4 @@
+# entry point for nixos configuration
 {
   description = "multihost nixos config for systems at home";
 
