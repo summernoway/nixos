@@ -7,7 +7,7 @@ hl.monitor({
     output   = "",
     mode     = "1920x1080@144",
     position = "auto",
-    scale    = "1.25",
+    scale    = "1",
 })
 
 
@@ -31,7 +31,7 @@ local menu        = "noctalia msg panel-open launcher"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("hyprpm reload")
+  hl.exec_cmd("")
 end)
 
 
