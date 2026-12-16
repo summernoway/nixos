@@ -23,11 +23,12 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797231856,
-        "narHash": "sha256-T/9S2278Sxl4ZRYUPlzY6okktfalXbW+UmfYsuNW8Ec=",
-        "rev": "f762712ad3c59e6d353236a5f079ef6f3ef6625c",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05-small/nixos-26.05.15969.f762712ad3c5/nixexprs.tar.zst"
+        "lastModified": 1797377925,
+        "narHash": "sha256-ZaXPB7sjVXME5t8y4seFnJYUBeL5Q7dlc3rFPk86oGY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1051872b4cda28b0bc81284b1811076b37ef45e0",
+        "type": "github"
       },
       "original": {
         "id": "nixpkgs",
